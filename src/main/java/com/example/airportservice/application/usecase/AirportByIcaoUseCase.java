@@ -8,11 +8,11 @@ import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 @Service
-public class GetAirportByIcaoUseCase {
+public class AirportByIcaoUseCase {
     private final AirportRepository airportRepository;
     private final AviationApiClient aviationApiClient;
 
-    public GetAirportByIcaoUseCase(
+    public AirportByIcaoUseCase(
             AirportRepository airportRepository,
             AviationApiClient aviationApiClient
     ) {

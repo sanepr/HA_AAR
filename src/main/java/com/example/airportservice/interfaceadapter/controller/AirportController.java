@@ -1,7 +1,7 @@
 package com.example.airportservice.interfaceadapter.controller;
 
 import com.example.airportservice.domain.model.Airport;
-import com.example.airportservice.application.usecase.GetAirportByIcaoUseCase;
+import com.example.airportservice.application.usecase.AirportByIcaoUseCase;
 import com.example.airportservice.interfaceadapter.dto.AirportResponseDto;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -9,15 +9,15 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/airports")
 public class AirportController {
-    private final GetAirportByIcaoUseCase getAirportByIcaoUseCase;
+    private final AirportByIcaoUseCase airportByIcaoUseCase;
 
-    public AirportController(GetAirportByIcaoUseCase getAirportByIcaoUseCase) {
-        this.getAirportByIcaoUseCase = getAirportByIcaoUseCase;
+    public AirportController(AirportByIcaoUseCase airportByIcaoUseCase) {
+        this.airportByIcaoUseCase = airportByIcaoUseCase;
     }
 
     @GetMapping("/{icao}")
     public ResponseEntity<AirportResponseDto> getAirportByIcao(@PathVariable String icao) {
-        Airport airport = getAirportByIcaoUseCase.execute(icao);
+        Airport airport = airportByIcaoUseCase.execute(icao);
         return ResponseEntity.ok(AirportResponseDto.from(airport));
     }
 }
