@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: airportdb
+      POSTGRES_USER: airportuser
+      POSTGRES_PASSWORD: airportpass
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/airportdb
+      SPRING_DATASOURCE_USERNAME: airportuser
+      SPRING_DATASOURCE_PASSWORD: airportpass
+      SPRING_PROFILES_ACTIVE: default
+    ports:
+      - "8080:8080"
+
+  migrate:
+    image: flyway/flyway:8.5.13
+    depends_on:
+      - db
+    environment:
+      FLYWAY_URL: jdbc:postgresql://db:5432/airportdb
+      FLYWAY_USER: airportuser
+      FLYWAY_PASSWORD: airportpass
+    volumes:
+      - ./src/main/resources/db/migration:/flyway/sql
+    command: -connectRetries=60 migrate
+
+volumes:
+  db_data:
